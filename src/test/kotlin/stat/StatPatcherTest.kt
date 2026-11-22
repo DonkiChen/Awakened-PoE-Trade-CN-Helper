@@ -148,6 +148,19 @@ class StatPatcherTest {
     }
 
     @Test
+    fun `selects map or equipment for shared item rarity matcher without merging trade ids`() {
+        val equipment = stat("+#% to Item Rarity", "explicit", "物品稀有度 #%")
+        val map = stat("+#% Item Rarity", "implicit", "物品稀有度 #%")
+
+        val group = assertIs<AptDataRepo.StatGroup>(StatPatcher.groupItemRarity(listOf(equipment, map)).single())
+        val resolver = group.rawData.getAsJsonObject("resolve")
+        assertEquals("select", resolver.get("strat").asString)
+        assertEquals(JsonParser.parseString("""["Map",null]"""), resolver.get("test"))
+        assertEquals(listOf(map, equipment), group.stats)
+        assertEquals(listOf(map.rawData, equipment.rawData), group.rawData.getAsJsonArray("stats").toList())
+    }
+
+    @Test
     fun `does not merge unconfigured duplicate matchers`() {
         val first = stat(
             ref = "First stat",

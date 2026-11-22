@@ -1,6 +1,7 @@
 package stat
 
 import com.google.gson.JsonArray
+import com.google.gson.JsonNull
 import com.google.gson.JsonObject
 import data.AptDataRepo
 import data.GameDataRepo
@@ -294,16 +295,11 @@ object StatPatcher {
         }
     }
 
-    private fun createTrivialMergeGroup(stats: List<AptDataRepo.Stat>): AptDataRepo.StatGroup {
+    private fun createGroup(stats: List<AptDataRepo.Stat>, resolver: JsonObject): AptDataRepo.StatGroup {
         val rawData = JsonObject().apply {
-            add("resolve", JsonObject().apply {
-                addProperty("strat", "trivial-merge")
-            })
-            add("stats", JsonArray().apply {
-                stats.forEach { add(it.rawData) }
-            })
+            add("resolve", resolver)
         }
-        return AptDataRepo.StatGroup(stats, rawData)
+        return AptDataRepo.StatGroup(stats, rawData).also { it.syncToRawData() }
     }
 
     /**
@@ -329,7 +325,9 @@ object StatPatcher {
             val mergedStats = matchingIndexes
                 .sorted()
                 .map { result[it] as AptDataRepo.Stat }
-            val mergedGroup = createTrivialMergeGroup(mergedStats)
+            val mergedGroup = createGroup(mergedStats, JsonObject().apply {
+                addProperty("strat", "trivial-merge")
+            })
 
             result = result
                 .filterIndexed { index, _ -> index !in matchingIndexes }
@@ -338,6 +336,27 @@ object StatPatcher {
         }
 
         return result
+    }
+
+    internal fun groupItemRarity(stats: List<AptDataRepo.BaseStat>): List<AptDataRepo.BaseStat> {
+        val mapIndex = stats.indexOfFirst { it is AptDataRepo.Stat && it.refName == "+#% Item Rarity" }
+        val equipmentIndex = stats.indexOfFirst { it is AptDataRepo.Stat && it.refName == "+#% to Item Rarity" }
+        if (mapIndex < 0 || equipmentIndex < 0) return stats
+
+        val map = stats[mapIndex] as AptDataRepo.Stat
+        val equipment = stats[equipmentIndex] as AptDataRepo.Stat
+        // Both records have implicit trade IDs, so merging by modifier type would
+        // send both IDs for a single item. Preserve each record and select by category.
+        val group = createGroup(listOf(map, equipment), JsonObject().apply {
+            addProperty("strat", "select")
+            add("test", JsonArray().apply {
+                add("Map")
+                add(JsonNull.INSTANCE)
+            })
+        })
+        return stats.filterIndexed { index, _ -> index != mapIndex && index != equipmentIndex }
+            .toMutableList()
+            .apply { add(minOf(mapIndex, equipmentIndex), group) }
     }
 
     private data class RankedMatcher(val mapperIndex: Int, val data: JsonObject)
@@ -469,7 +488,7 @@ object StatPatcher {
                 ).also { it.syncToRawData() }
             }
         }
-        val output = mergeTrivialGroups(merged)
+        val output = groupItemRarity(mergeTrivialGroups(merged))
         TradeEffectMatchers.supplement(
             AptDataRepo.enStatOrGroup, output, mappers.flatMap { it.effectMatcherTranslations },
         ) { audit?.effectMatcher(it) }
