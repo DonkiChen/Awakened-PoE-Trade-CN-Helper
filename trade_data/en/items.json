@@ -4323,6 +4323,15 @@
           }
         },
         {
+          "type": "Ornate Quiver",
+          "text": "Ahuana's Bite Ornate Quiver (Legacy)",
+          "name": "Ahuana's Bite",
+          "disc": "legacy",
+          "flags": {
+            "unique": true
+          }
+        },
+        {
           "type": "Regicide Mask",
           "text": "Akoya's Gaze Regicide Mask",
           "name": "Akoya's Gaze",
@@ -4473,6 +4482,15 @@
           "type": "Feathered Arrow Quiver",
           "text": "Asphyxia's Wrath Feathered Arrow Quiver",
           "name": "Asphyxia's Wrath",
+          "flags": {
+            "unique": true
+          }
+        },
+        {
+          "type": "Ornate Quiver",
+          "text": "Asphyxia's Wrath Ornate Quiver (Legacy)",
+          "name": "Asphyxia's Wrath",
+          "disc": "legacy",
           "flags": {
             "unique": true
           }
@@ -5270,16 +5288,16 @@
           }
         },
         {
-          "type": "Velour Boots",
-          "text": "Doryani's Delusion Velour Boots",
+          "type": "Warlock Boots",
+          "text": "Doryani's Delusion Warlock Boots",
           "name": "Doryani's Delusion",
           "flags": {
             "unique": true
           }
         },
         {
-          "type": "Warlock Boots",
-          "text": "Doryani's Delusion Warlock Boots",
+          "type": "Velour Boots",
+          "text": "Doryani's Delusion Velour Boots",
           "name": "Doryani's Delusion",
           "flags": {
             "unique": true
@@ -5339,6 +5357,15 @@
         {
           "type": "Penetrating Arrow Quiver",
           "text": "Drillneck Penetrating Arrow Quiver (Legacy)",
+          "name": "Drillneck",
+          "disc": "legacy",
+          "flags": {
+            "unique": true
+          }
+        },
+        {
+          "type": "Ornate Quiver",
+          "text": "Drillneck Ornate Quiver (Legacy)",
           "name": "Drillneck",
           "disc": "legacy",
           "flags": {
@@ -5966,6 +5993,15 @@
           }
         },
         {
+          "type": "Ornate Quiver",
+          "text": "Hyrri's Bite Ornate Quiver (Legacy)",
+          "name": "Hyrri's Bite",
+          "disc": "legacy",
+          "flags": {
+            "unique": true
+          }
+        },
+        {
           "type": "Sharktooth Arrow Quiver",
           "text": "Hyrri's Bite Sharktooth Arrow Quiver (Legacy)",
           "name": "Hyrri's Bite",
@@ -6411,6 +6447,15 @@
           }
         },
         {
+          "type": "Ornate Quiver",
+          "text": "Maloney's Nightfall Ornate Quiver (Legacy)",
+          "name": "Maloney's Nightfall",
+          "disc": "legacy",
+          "flags": {
+            "unique": true
+          }
+        },
+        {
           "type": "Blunt Arrow Quiver",
           "text": "Maloney's Nightfall Blunt Arrow Quiver (Legacy)",
           "name": "Maloney's Nightfall",
@@ -6808,6 +6853,15 @@
         {
           "type": "Broadhead Arrow Quiver",
           "text": "Rearguard Broadhead Arrow Quiver (Legacy)",
+          "name": "Rearguard",
+          "disc": "legacy",
+          "flags": {
+            "unique": true
+          }
+        },
+        {
+          "type": "Ornate Quiver",
+          "text": "Rearguard Ornate Quiver (Legacy)",
           "name": "Rearguard",
           "disc": "legacy",
           "flags": {
@@ -7219,6 +7273,15 @@
           }
         },
         {
+          "type": "Ornate Quiver",
+          "text": "Saemus' Gift Ornate Quiver (Legacy)",
+          "name": "Saemus' Gift",
+          "disc": "legacy",
+          "flags": {
+            "unique": true
+          }
+        },
+        {
           "type": "Branded Kite Shield",
           "text": "Saffell's Frame Branded Kite Shield",
           "name": "Saffell's Frame",
@@ -7293,6 +7356,15 @@
         {
           "type": "Broadhead Arrow Quiver",
           "text": "Scorpion's Call Broadhead Arrow Quiver (Legacy)",
+          "name": "Scorpion's Call",
+          "disc": "legacy",
+          "flags": {
+            "unique": true
+          }
+        },
+        {
+          "type": "Ornate Quiver",
+          "text": "Scorpion's Call Ornate Quiver (Legacy)",
           "name": "Scorpion's Call",
           "disc": "legacy",
           "flags": {
@@ -7444,6 +7516,15 @@
           }
         },
         {
+          "type": "Ornate Quiver",
+          "text": "Skirmish Ornate Quiver (Legacy)",
+          "name": "Skirmish",
+          "disc": "legacy",
+          "flags": {
+            "unique": true
+          }
+        },
+        {
           "type": "Secutor Helm",
           "text": "Skullhead Secutor Helm",
           "name": "Skullhead",
@@ -7526,6 +7607,15 @@
         {
           "type": "Spike-Point Arrow Quiver",
           "text": "Soul Strike Spike-Point Arrow Quiver (Legacy)",
+          "name": "Soul Strike",
+          "disc": "legacy",
+          "flags": {
+            "unique": true
+          }
+        },
+        {
+          "type": "Ornate Quiver",
+          "text": "Soul Strike Ornate Quiver (Legacy)",
           "name": "Soul Strike",
           "disc": "legacy",
           "flags": {
@@ -8060,6 +8150,15 @@
           "type": "Primal Arrow Quiver",
           "text": "The Poised Prism Primal Arrow Quiver",
           "name": "The Poised Prism",
+          "flags": {
+            "unique": true
+          }
+        },
+        {
+          "type": "Ornate Quiver",
+          "text": "The Poised Prism Ornate Quiver (Legacy)",
+          "name": "The Poised Prism",
+          "disc": "legacy",
           "flags": {
             "unique": true
           }
@@ -10597,6 +10696,9 @@
           "type": "Elder's Exalted Orb"
         },
         {
+          "type": "Originator's Exalted Orb"
+        },
+        {
           "type": "Shaper's Exalted Orb"
         },
         {
@@ -11597,6 +11699,9 @@
         },
         {
           "type": "Uncarved Gemstone"
+        },
+        {
+          "type": "Primordial Exalted Orb"
         },
         {
           "type": "Veiled Scarab"
@@ -27681,6 +27786,9 @@
           "type": "Enshrouded Helmet"
         },
         {
+          "type": "Enshrouded Quiver"
+        },
+        {
           "type": "Enshrouded Shield"
         }
       ]
@@ -28002,6 +28110,9 @@
         },
         {
           "type": "Armoured Leg"
+        },
+        {
+          "type": "Hallowed Descry"
         },
         {
           "type": "Infested Torso"
