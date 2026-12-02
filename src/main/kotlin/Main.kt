@@ -58,6 +58,7 @@ object Main {
         if (mode == null) {
             ItemPatcher.patch(GameDataRepo.mappers)
             StatPatcher.patch(GameDataRepo.mappers)
+            ClientStringVariantsGenerator.generate()
         }
     }
 }

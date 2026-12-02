@@ -29,6 +29,14 @@ tasks.register<JavaExec>("generateTranslations") {
     mainClass.set("Main")
 }
 
+tasks.register<JavaExec>("generateClientStringVariants") {
+    group = "application"
+    description = "Generates parser client string aliases from exported ClientStrings tables."
+    dependsOn(tasks.named("classes"))
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("ClientStringVariantsGenerator")
+}
+
 kotlin {
     jvmToolchain(8)
     compilerOptions {

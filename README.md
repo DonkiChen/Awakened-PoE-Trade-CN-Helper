@@ -18,6 +18,22 @@ git submodule update --init --recursive
 
 每个数据源下的 `config.json`、`files/` 和 `tables/` 均为本地生成文件。游戏版本或导出模板更新后，请重新导出再生成。
 
+### 生成解析器兼容字符串
+
+解析器使用的兼容文案由导出的 `ClientStrings.json` 自动生成。完成游戏数据导出后，在 Helper 根目录运行：
+
+```powershell
+.\gradlew.bat generateClientStringVariants
+```
+
+该任务会更新上级仓库 `renderer/src/parser/client-string-variants.generated.ts`。检查现有生成文件是否过期而不写入：
+
+```powershell
+.\gradlew.bat generateClientStringVariants --args=--check
+```
+
+常规的 `.\gradlew.bat generateTranslations` 也会在完成翻译生成后自动刷新该文件。
+
 ### 数据源配置
 
 [`Main.kt`](src/main/kotlin/Main.kt) 默认使用下列四组配置。导出脚本允许只处理有完整 ZIP 配对的服务器，但生成仍需要当前配置引用的所有导出。
