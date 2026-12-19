@@ -10,13 +10,16 @@
 git submodule update --init --recursive
 ```
 
-以下命令均在 Helper 根目录执行。生成翻译需要 JDK（Gradle Wrapper 8.5，JVM 8 toolchain）；导出还需要 Windows PowerShell、.NET 8 SDK、Node.js 20 或更高版本，以及已安装的《流放之路 1》。
+以下命令均在 Helper 根目录执行。生成翻译需要 JDK（Gradle Wrapper 8.5，JVM 8 toolchain）；导出只需要 Node.js 20 或更高版本（**不再修改游戏文件，也不再需要 .NET 8 SDK 或关闭游戏**）。
 
-1. 在 [`scripts/build_and_export.bat`](scripts/build_and_export.bat) 中设置本机的 `INTL_GAME_PATH` 和 `TENCENT_GAME_PATH`。将符合脚本命名规则的补丁和还原 ZIP 成对放入 `scripts/patch/`。
-2. 关闭游戏，运行 `.\scripts\build_and_export.bat`。脚本会修改并还原游戏文件，按[导出模板](data_repo/exported/config.template.json)将数据写入 `data_repo/exported/`。如需先检查模板和 ZIP 配对，运行 `.\scripts\build_and_export.bat --check`；该模式仍会发布补丁器，但不修改游戏文件，也不导出数据。
+1. 按需在 [`scripts/build_and_export.bat`](scripts/build_and_export.bat) 中设置本机的 `TENCENT_GAME_PATH`（国服需要本地只读客户端）和可选的 `INTL_GAME_PATH`（国际服支持免客户端的 CDN 模式）。将补丁 ZIP 放入 `scripts/patch/`（还原包为可选项：仅当本地游戏目录已打过 Amsco 补丁且需要从中导出干净基线时才会被自动当作只读覆盖层读取）。
+2. 运行 `.\scripts\build_and_export.bat`。脚本通过 [`scripts/exporter/export.mjs`](scripts/exporter/export.mjs) 以**只读虚拟覆盖**方式直接从补丁 ZIP 和基线导出数据到 `data_repo/exported/`，全程不修改游戏目录：
+   - 国际服（`intl_amsco2`、`intl_poedb`）：默认 `INTL_MODE=auto`（本机存在 `INTL_GAME_PATH` 时只读读取本地，否则自动走 `patch.poecdn.com` 按需拉取基线）；可显式指定 `.\scripts\build_and_export.bat --intl-mode cdn` 强制免本地客户端导出（如需代理，设置 `HTTPS_PROXY`/`HTTP_PROXY`，脚本默认启用 `NODE_USE_ENV_PROXY=1`）。
+   - 国服（`tencent`、`tencent_amsco2`）：以只读方式读取本地国服客户端并虚拟叠加补丁 ZIP（若检测到国服客户端当前已打过 Amsco 补丁，会自动叠加 `scripts/patch/` 中的国服还原包作为只读干净基线）。
+   - 仅校验配置与导出计划：`.\scripts\build_and_export.bat --check`；仅导出部分数据源：如 `.\scripts\build_and_export.bat --sources intl_poedb --intl-mode cdn`。
 3. 确认所需导出齐全后，运行 `.\gradlew.bat generateTranslations`（或 `.\scripts\generate_translations.bat`）。此步骤只构建并生成翻译，不会导出游戏数据。
 
-每个数据源下的 `config.json`、`files/` 和 `tables/` 均为本地生成文件。游戏版本或导出模板更新后，请重新导出再生成。
+每个数据源下的 `config.json`、`files/`、`tables/` 以及 `.cache/` 均为本地生成文件。游戏版本或导出模板更新后，请重新导出再生成。
 
 ### 生成解析器兼容字符串
 

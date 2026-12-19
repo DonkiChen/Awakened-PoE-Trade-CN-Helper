@@ -45,4 +45,5 @@ bin/
 data_repo/exported/*/files
 data_repo/exported/*/tables
 data_repo/exported/*/config.json
+data_repo/exported/.cache
 scripts/patch
